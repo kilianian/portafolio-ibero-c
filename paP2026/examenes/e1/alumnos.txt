@@ -1,0 +1,6 @@
+10	Juan Lopez	Diseno
+78	Diego Juarez	Mecatronica
+34	Ana Lora 	Historia
+16	Pedro Fierro	Mecatronica
+23	Luis Galan	Arquitectura
+89	Jorge Perez	Mecatronica

@@ -1,0 +1,19 @@
+
+Reporte de alumnos con sus calificaciones
+
+Alumno: 11, Ana Juarez, 9.000000
+
+	Digitales: 9.000000
+	Calculo: 9.000000
+Alumno: 23, Juan Lopez, 9.000000
+
+	Algebra: 8.500000
+	Fisica: 9.500000
+Alumno: 56, Eduardo Lira, 10.000000
+
+	TIU: 10.000000
+	Circuitos: 10.000000
+Alumno: 89, Pedro Karam, 7.000000
+
+	Algebra: 7.000000
+	Fisica: 7.000000

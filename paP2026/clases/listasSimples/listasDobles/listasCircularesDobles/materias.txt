@@ -1,0 +1,9 @@
+23	Fisica	8.8
+11	Calculo	9.1
+23	Algebra	6.5
+89	Algebra	7.1
+89	Fisica	4.5
+11	Digitales	8.8
+56	Circuitos	10
+11	TIU	9.0
+56	TIU	8.5

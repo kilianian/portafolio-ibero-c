@@ -1,0 +1,5 @@
+Kilian	80	dona
+Karen	120	cafe
+jero	180	mollete
+NIco	175	dona
+Pepe	80	mollete

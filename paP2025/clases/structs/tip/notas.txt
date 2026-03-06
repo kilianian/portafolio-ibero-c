@@ -1,0 +1,63 @@
+Aquí tienes las notas de estudio y consejos clave para estructuras y punteros, formateadas de manera simple y clara para un archivo de texto plano (`.txt`), sin negritas ni formatos especiales.
+
+---
+
+## Punteros y Estructuras: Notas Clave para el Ejercicio
+
+### 1. El Uso de Operadores . y ->
+
+La causa de error más común es confundir cómo acceder a los miembros de una estructura.
+
+* Operador Punto ( . ): Se usa cuando se tiene la estructura directamente (la copia o la variable original, no el puntero).
+    * Ejemplo: alumno.nombre
+* Operador Flecha ( -> ): Se usa cuando se tiene un puntero a la estructura.
+    * Ejemplo: ptAlumno->nombre
+    * ptAlumno->nombre es una forma corta y preferida de escribir (*ptAlumno).nombre.
+
+### 2. Paso de Estructuras a Funciones
+
+La forma en que se pasa una estructura a una función determina si la función puede modificar el original.
+
+* Paso por Valor: La función recibe una copia. Cualquier cambio que haga dentro no afecta al original.
+    * Se declara la función: void leerAlumno(struct tipo alumno);
+    * Se llama: leerAlumno(mi_estructura);
+
+* Paso por Referencia: La función recibe la dirección de memoria del dato. Esto permite a la función modificar el dato original.
+    * Se llama con la dirección: modificarAlumno(&mi_estructura);
+    * Se declara la función con un puntero: void modificarAlumno(struct tipo *ptAlumno);
+    * Se usa para modificar: ptAlumno->campo = nuevo_valor;
+
+### 3. Aplicación en Arreglos de Estructuras
+
+Es muy común trabajar con un arreglo que contiene muchas estructuras (una lista).
+
+* Acceder al elemento N: Se usa el índice normal. Esto resulta en la estructura directa.
+    * Ejemplo: lista[i].nombre
+* Pasar la Referencia de un elemento: Para que una función modifique un elemento específico del arreglo, se pasa su dirección.
+    * Ejemplo: swapAlumnos(&lista[i], &lista[j]);
+    * El &lista[i] proporciona la dirección de la estructura completa en esa posición.
+
+### 4. Intercambio de Estructuras (Swap)
+
+Para intercambiar dos estructuras completas (como dos alumnos) en memoria, se requiere paso por referencia y un puntero temporal.
+
+* Logica: Se reciben las direcciones de ambas estructuras. Se usa una variable temporal (que es una estructura completa, no un puntero) para guardar el contenido de la primera mientras se realiza la copia.
+* Proceso dentro de la funcion:
+    1.  temporal = *ptAlumnoA;
+    2.  *ptAlumnoA = *ptAlumnoB;
+    3.  *ptAlumnoB = temporal;
+
+### 5. Conceptos de Memoria Dinámica (Si hay Listas Enlazadas)
+
+Si el ejercicio trata de crear nodos o listas enlazadas, necesitarás asignar memoria.
+
+* Asignar Memoria: Se usa la función malloc para reservar el espacio en bytes necesario para una nueva estructura.
+    * Ejemplo: struct tipo *nuevo_nodo = malloc(sizeof(struct tipo));
+* Siempre verificar si malloc devolvió NULL (memoria insuficiente).
+
+### 6. Checklist Rápido antes de Entregar
+
+1.  Operadores: ¿Usaste -> para los punteros y . para las estructuras directas?
+2.  Argumentos: Si la función modifica la estructura, ¿recibió un puntero y fue llamada con &?
+3.  Tipo de Retorno: Si la función devuelve un resultado (como 1 o 0), ¿el tipo de retorno es el correcto (int)?
+4.  Librerías: ¿Incluiste todas las librerías necesarias (.h)?

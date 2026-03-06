@@ -1,0 +1,4 @@
+23	Juan Lopez	0
+11	Ana Juarez	0
+89	Pedro Karam	0
+56	Eduardo Lira	0

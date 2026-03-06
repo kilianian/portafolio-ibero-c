@@ -1,0 +1,63 @@
+Guía de Estudio: Sistema de Autos en C
+
+ Esta guía está diseñada para repasar los conceptos clave basados en las funciones definidas en
+ autos.h .
+ 
+ 1. Conceptos Básicos (Estructuras)
+ Antes de las funciones, asegúrate de entender cómo acceder a los datos. Tienes una estructura
+ anidada ( tipoFecha dentro de automoviles ).
+ Acceso normal (lista[i]): lista[i].placa , lista[i].date.dia .
+ Acceso con punteros (lista+i): (lista+i)->placa , (lista+i)->date.dia .
+ Tip para el examen: Si el profesor pide punteros, usa -> . Si no especifica, . es más fácil de
+ escribir, pero practica ambos.
+ 2. Desglose de Funciones
+ A. Entrada y Salida Básica
+ Funciones: llenarDatos y imprimirTabla
+ Lo crucial:
+ Usar un ciclo for de 0 a tam .
+ Strings: scanf("%s", ...) no lleva & si es un arreglo de char directo, pero si usas
+ (lista+i)->placa , ya es una dirección de memoria.
+ Espacios: Para leer cadenas con espacios (como el modelo), usa scanf(" %[^\n]", ...)
+ (el espacio al inicio es vital para limpiar el buffer).
+ Formato de Impresión: Aprende a usar %-10s (alinear a la izquierda) para que la tabla se
+ vea ordenada en imprimirTabla .
+ B. Archivos de Texto (TXT)
+ Funciones: cargarTxt y guardarTxt
+ Modos de apertura:
+ Lectura: fopen("archivo.txt", "r")
+ Escritura: fopen("archivo.txt", "w")
+ Validación: Siempre verifica if (fp == NULL) .
+ Sintaxis Clave:
+ Guardar: fprintf(fp, "%s %d\n", ...)
+ Leer: fscanf(fp, "%s %d", ...)
+Truco: El orden de los %s %d en el fscanf debe ser idéntico al fprintf .
+ C. Archivos Binarios
+ Funciones: cargarBin y guardarBin
+ Son más fáciles de codificar que los de texto porque guardan todo el bloque de memoria de golpe.
+ Modos de apertura: "rb" (read binary) y "wb" (write binary).
+ Escritura: fwrite(lista, sizeof(automoviles), tam, fp);
+ Lectura: fread(lista, sizeof(automoviles), tam, fp);
+ Diferencia: No necesitas un ciclo for si guardas todo el arreglo de una sola vez (como hicimos
+ en el código final), o puedes usar un ciclo guardando 1 por 1. El método directo (sin ciclo) es más
+ rápido.
+ D. Algoritmos de Ordenamiento
+ Funciones: ordenarDatos (por CP) y ordenarPorFecha
+ Usamos el Método de la Burbuja.
+ 1. Estructura: Dos ciclos for anidados.
+ for (i = 0; i < tam; i++)
+ for (j = i + 1; j < tam; j++)
+ 2. Comparación (CP): if (lista[j].cp < lista[i].cp)
+ 3. Comparación (Fecha):
+ El Truco Matemático: Convertir la fecha a un solo número entero para comparar fácilmente:
+ long fecha1 = (anio * 10000) + (mes * 100) + dia;
+ Ejemplo: 2 de Diciembre de 2025 -> 20251202 . Esto hace que las fechas sean directamente
+ comparables como números.
+ 4. Intercambio (Swap):
+ Necesitas una variable auxiliar del mismo tipo que la estructura ( automoviles aux ).
+ aux = lista[i]; lista[i] = lista[j]; lista[j] = aux;
+ 3. Checklist para el Examen
+ 1. [ ] Librerías: ¿Tienes <stdio.h> , <stdlib.h> y <string.h> ?
+ 2. [ ] Prototipos: ¿Declaraste las funciones arriba o en el .h antes del main ?
+ 3. [ ] Fopen: ¿Verificaste si el archivo se abrió correctamente ( NULL )?
+4. [ ] Fclose: ¿Cerraste el archivo después de usarlo?
+ 5. [ ] Switch: ¿Tienes un default y un break en cada caso

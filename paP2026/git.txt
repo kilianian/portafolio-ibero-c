@@ -1,0 +1,6 @@
+git init
+git add *c
+git add *h
+git status
+git commit -m "comentario"
+git log
